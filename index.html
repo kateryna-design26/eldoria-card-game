@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хроніки Елдорії — Карткова RPG</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body class="day-theme">
+    <div id="welcomeModal" class="modal-overlay">
+        <div class="scroll-wrapper">
+            <img src="IMAGE/scroll.png" alt="Сувій" class="scroll-bg-img">
+            <div class="scroll-text-content">
+                <h2>Вітаємо у світі «Хронік Елдорії»!</h2>
+                <p>Збери свою непереможну колоду, розгадай таємниці рун та випробуй свою пам'ять у міні-грі.</p>
+                <button id="closeWelcomeBtn" class="btn btn-scroll-outline">Почати пригоду</button>
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>
+        <!-- 3. Модальное окно "О разработчике" на свитке -->
+    <div id="devModal" class="modal-overlay hidden">
+        <div class="scroll-wrapper">
+            <img src="IMAGE/scroll.png" alt="Сувій" class="scroll-bg-img">
+            <div class="scroll-text-content">
+                <span class="close-icon scroll-close" id="closeDevBtn">&times;</span>
+                <h2>Про розробника</h2>
+                <p><strong>Автор проєкту:</strong> Стрига Катерина Максимівна</p>
+                <p><strong>Заклад:</strong> Комп'ютерна Академія «ШАГ»</p>
+                <p><strong>Курс:</strong> Програмування в JavaScript</p>
+                <p><strong>Ідея:</strong> Промо-лендінг карткової RPG із вбудованою міні-грою «Знайди пару».</p>
+            </div>
+        </div>
+    </div>
+    <header class="site-header">
+        <div class="logo">⚔️ Хроніки Елдорії</div>
+        <div class="header-controls">
+            <button id="dayThemeBtn" class="btn theme-btn active">☀️ Стиль день</button>
+            <button id="nightThemeBtn" class="btn theme-btn">🌙 Стиль ніч</button>
+            <button id="openDevBtn" class="btn dev-btn">👤 Про розробника</button>
+        </div>
+    </header>
+    <main class="container">
+        <section class="hero-section">
+            <h1>Магічна карткова битва чекає на тебе</h1>
+            <p>До виходу нового доповнення «Тіні Підземелля» залишилося:</p>
+            <div id="countdownTimer" class="timer-box">Завантаження таймера...</div>
+        </section>
+                <!-- Место для галереи (10 картинок + разные эффекты) -->
+        <section class="gallery-section">
+            <h2>Колекція карт Елдорії</h2>
+            
+            <!-- Главный слайдер -->
+            <div class="gallery-main-view">
+                <img id="galleryImage" src="IMAGE/card1.png" alt="Карта гри" class="game-img main-card effect-zoom">
+                <h3 id="cardTitle" class="card-title">Карта 1: Вартовий Тіней</h3>
+            </div>
+
+            <!-- Кнопки управления слайд-шоу -->
+                        <!-- Кнопки управления слайд-шоу на кристаллах -->
+            <div class="gallery-controls crystal-controls">
+                <button id="prevSlideBtn" class="crystal-btn" title="Назад">
+                    <img src="IMAGE/crystal.png" class="crystal-bg left-crystal" alt="Кристал">
+                    <img src="IMAGE/arrow.png" class="crystal-icon left-arrow" alt="Назад">
+                </button>
+                <button id="toggleAutoBtn" class="crystal-btn" title="Пауза / Старт">
+                    <img src="IMAGE/crystal.png" class="crystal-bg center-crystal" alt="Кристал">
+                    <img src="IMAGE/pause.png" id="playPauseIcon" class="crystal-icon" alt="Пауза">
+                </button>
+                <button id="nextSlideBtn" class="crystal-btn" title="Вперед">
+                    <img src="IMAGE/crystal.png" class="crystal-bg right-crystal" alt="Кристал">
+                    <img src="IMAGE/arrow.png" class="crystal-icon" alt="Вперед">
+                </button>
+            </div>
+
+            <!-- Миниатюры всех 10 карт (с разными эффектами при наведении) -->
+            <div class="thumbnails-grid" id="thumbnailsGrid">
+                <img src="IMAGE/card1.png" data-index="0" class="thumb-img game-img effect-zoom" alt="Карта 1">
+                <img src="IMAGE/card2.png" data-index="1" class="thumb-img game-img effect-glow" alt="Карта 2">
+                <img src="IMAGE/card3.png" data-index="2" class="thumb-img game-img effect-tilt" alt="Карта 3">
+                <img src="IMAGE/card4.png" data-index="3" class="thumb-img game-img effect-sepia" alt="Карта 4">
+                <img src="IMAGE/card5.png" data-index="4" class="thumb-img game-img effect-zoom" alt="Карта 5">
+                <img src="IMAGE/card6.png" data-index="5" class="thumb-img game-img effect-glow" alt="Карта 6">
+                <img src="IMAGE/card7.png" data-index="6" class="thumb-img game-img effect-tilt" alt="Карта 7">
+                <img src="IMAGE/card8.png" data-index="7" class="thumb-img game-img effect-sepia" alt="Карта 8">
+                <img src="IMAGE/card9.png" data-index="8" class="thumb-img game-img effect-zoom" alt="Карта 9">
+                <img src="IMAGE/card10.png" data-index="9" class="thumb-img game-img effect-glow" alt="Карта 10">
+            </div>
+        </section>
+                <!-- Интерактивные вкладки (Tabs) -->
+        <section class="tabs-section">
+            <h2>Дізнайся більше про світ гри</h2>
+            <div class="tabs-buttons">
+                <button class="tab-btn active" data-tab="tab-about">📜 Про гру</button>
+                <button class="tab-btn" data-tab="tab-factions">🛡️ Фракції</button>
+                <button class="tab-btn" data-tab="tab-rules">⚔️ Правила бою</button>
+            </div>
+            <div class="tabs-content">
+                <div id="tab-about" class="tab-pane active">
+                    <h3>Епічна фентезі-стратегія</h3>
+                    <p>«Хроніки Елдорії» — це колекційна карткова гра, де кожен хід вирішує долю королівства. Збирай рідкісних героїв, комбінуй стихії та перемагай давніх босів.</p>
+                </div>
+                <div id="tab-factions" class="tab-pane">
+                    <h3>Три великі ордени</h3>
+                    <p><strong>Орден Світла:</strong> валькірії та паладіни захисту. <strong>Ковен Тіней:</strong> маги темряви та ілюзій. <strong>Діти Лісу:</strong> лучники, духи природи та звірі.</p>
+                </div>
+                <div id="tab-rules" class="tab-pane">
+                    <h3>Як здобути перемогу?</h3>
+                    <p>Обери 3 карти у свою бойову колоду, використовуй ману для активації здібностей та знищ кристал суперника раніше, ніж закінчиться час!</p>
+                </div>
+            </div>
+        </section>
+                <!-- Доп. модуль 3: Drag & Drop (Сборка боевой колоды) -->
+        <section class="deck-builder-section">
+            <h2>Збери свою бойову колоду</h2>
+            <p>Перетягни 3 улюблені карти у слоти нижче, щоб підготуватися до битви:</p>
+            
+            <!-- Карты, которые можно перетаскивать -->
+            <div class="draggable-cards" id="cardPool">
+                <img src="IMAGE/card1.png" draggable="true" id="drag-card1" class="drag-card game-img" alt="Вартовий">
+                <img src="IMAGE/card2.png" draggable="true" id="drag-card2" class="drag-card game-img" alt="Маг">
+                <img src="IMAGE/card3.png" draggable="true" id="drag-card3" class="drag-card game-img" alt="Полум'я">
+                <img src="IMAGE/card8.png" draggable="true" id="drag-card8" class="drag-card game-img" alt="Валькірія">
+                <img src="IMAGE/card10.png" draggable="true" id="drag-card10" class="drag-card game-img" alt="Владика">
+            </div>
+
+            <!-- 3 слота для сброса (Drop zones) -->
+            <div class="deck-slots">
+                <div class="drop-slot" data-slot="1">Слот 1</div>
+                <div class="drop-slot" data-slot="2">Слот 2</div>
+                <div class="drop-slot" data-slot="3">Слот 3</div>
+            </div>
+            <button id="resetDeckBtn" class="btn" style="margin-top: 15px;">🔄 Очистити колоду</button>
+        </section>
+
+        <!-- Доп. модуль 4: Виртуальная экранная клавиатура (Алтарь Рун) -->
+        <section class="keyboard-section">
+            <h2>Вівтар Рун (Віртуальна клавіатура)</h2>
+            <p>Введи таємне слово за допомогою магічної клавіатури (підказка у Помічника):</p>
+            
+            <div class="rune-display-box">
+                <input type="text" id="runeInput" readonly placeholder="Натискай клавіші нижче...">
+                <button id="checkRuneBtn" class="btn primary-btn" style="margin-top: 0;">✨ Активувати</button>
+            </div>
+            <p id="runeMessage" class="rune-message"></p>
+
+            <!-- Сама виртуальная клавиатура генерируется через JS -->
+            <div id="virtualKeyboard" class="virtual-keyboard"></div>
+        </section>
+
+    </main>
+    <footer class="site-footer">
+        <p>© 2026 Хроніки Елдорії. Підсумковий проєкт з JavaScript.</p>
+        <button id="openGameBtn" class="btn game-launch-btn">🎮 Зіграти в демо-гру «Знайди пару»</button>
+    </footer>
+            <!-- Модальное окно мини-игры "Найди пару" (Memory) -->
+    <div id="gameModal" class="modal-overlay hidden">
+        <div class="modal-box game-modal-box">
+            <span class="close-icon" id="closeGameBtn">&times;</span>
+            <h2>🃏 Міні-гра «Знайди пару»</h2>
+            <p class="game-subtitle">Перевертай карти та знайди всі 6 однакових пар!</p>
+
+            <div class="game-stats">
+                <span>⏱️ Час: <strong id="gameTimer">0</strong> сек.</span>
+                <span>👣 Ходи: <strong id="gameMoves">0</strong></span>
+                <button id="restartGameBtn" class="btn theme-btn">🔄 Спочатку</button>
+            </div>
+
+            <!-- Сетка карточек генерируется через game.js -->
+            <div id="memoryBoard" class="memory-board"></div>
+
+            <div id="gameWinMessage" class="game-win-msg hidden"></div>
+        </div>
+    </div>
+    <div id="helpSidebar" class="help-sidebar">
+        <button id="toggleHelpBtn" class="help-toggle-tab">💬 Допомога</button>
+        <div class="help-content">
+            <h3>🤖 Помічник Елдорії</h3>
+            <div id="chatMessages" class="chat-messages">
+                <div class="bot-msg">Привіт! Я магічний дух-помічник. Обери питання нижче або напиши своє (наприклад: <em>правила, гра, код, тема</em>).</div>
+            </div>
+            
+            <!-- Быстрые вопросы в один клик -->
+            <div class="quick-questions">
+                <button class="quick-q-btn" data-question="Як грати в міні-гру?">🎮 Як грати?</button>
+                <button class="quick-q-btn" data-question="Який секретний код?">🔑 Секретний код</button>
+                <button class="quick-q-btn" data-question="Як змінити тему сайту?">🌙 Тема сайту</button>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Введіть запитання...">
+                <button id="sendChatBtn" class="btn primary-btn">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="SCRIPT/main.js"></script>
+    <script src="SCRIPT/game.js"></script>
+</body>
+</html>
